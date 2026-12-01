@@ -17,7 +17,8 @@ controller** that lets the taper guide the peg in.
 - **Force feedback** from the UR3e's wrist force/torque sensor (real robot), from contact sensors
   (Gazebo) or from the simulated sensor (MuJoCo).
 - **Admittance Insert:** a virtual mass-damper-spring that yields to contact forces, with
-  parameters tuned on the real robot. UR force mode is available as an alternative.
+  parameters tuned on the real robot. UR force mode is available as an alternative. The theory
+  behind it is in [docs/theory/](docs/theory/README.md).
 - **Contact limit:** a latching force/torque safety stop, with a recovery mode that only allows
   motion away from the contact.
 - **Data collection and analysis:** per-trial recording (bag + CSV + parameters + metadata),
@@ -73,7 +74,8 @@ are ignored.
 ├── cad/                          peg and socket STLs (mm)
 ├── docs/
 │   ├── data-collection-changes.md      spec for the data-collection features
-│   └── admittance-tuning/              real-robot tuning session: write-up, figures, per-trial CSV
+│   ├── admittance-tuning/              real-robot tuning session: write-up, figures, per-trial CSV
+│   └── theory/                         Typst document: the theory behind the system (admittance control, ...)
 ├── src/falcon_ros2/              the ROS 2 package
 │   ├── CMakeLists.txt, package.xml
 │   ├── src/falcon_node.cpp       Falcon driver node (C++, libnifalcon)
@@ -642,7 +644,9 @@ since the commanded push dominates it.
 ## Admittance tuning results
 
 Full write-up with figures, slide outline and per-trial data:
-**[docs/admittance-tuning/README.md](docs/admittance-tuning/README.md)**.
+**[docs/admittance-tuning/README.md](docs/admittance-tuning/README.md)**. The theory behind the
+parameters (admittance dynamics, stability, taper mechanics, identification) is in
+**[docs/theory/](docs/theory/README.md)** (Typst).
 
 Summary of the session (24 Nov 2026, real UR3e, 13 trials):
 
