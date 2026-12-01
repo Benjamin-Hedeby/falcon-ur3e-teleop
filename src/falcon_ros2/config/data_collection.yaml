@@ -1,14 +1,20 @@
 # Parameter preset for contact-data collection (admittance tuning). Load into a running bridge:
 #   ros2 param load /falcon_ur_teleop $(ros2 pkg prefix falcon_ros2)/share/falcon_ros2/config/data_collection.yaml
 # Slow, short-lead motion so the arm never runs far ahead of the tool, and a contact limit.
+# Feedback values are the ones settled on in the 2026-11-24 session (docs/admittance-tuning/):
+# gain 0.4 makes the operator yield to contact quickly; a 20 N/m centring spring keeps the
+# free-air force on the hand at ~0.5 N. Also set the Falcon's own cap to match ff_max_force:
+#   ros2 param set /falcon_node max_force 7.0
 falcon_ur_teleop:
   ros__parameters:
     rate_max_speed: 0.02
     rate_boost_max_speed: 0.04
     max_tcp_speed: 0.05
     max_lead: 0.01
+    rate_spring: 20.0     # N/m joystick centring spring (default 50: ~3 N on the hand at full push)
     ft_deadband: 0.0
-    ft_gain: 0.2          # keep identical across all trials
+    ft_gain: 0.4          # keep identical across all trials
     ft_filter_hz: 5.0     # keep identical across all trials
-    contact_force_limit: 20.0
+    ff_max_force: 7.0     # N; at gain 0.4 the feedback stays below this cap
+    contact_force_limit: 25.0
     contact_torque_limit: 2.0
